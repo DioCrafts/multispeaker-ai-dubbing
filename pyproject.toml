@@ -1,0 +1,140 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multispeaker-ai-dubbing"
+version = "0.1.0"
+description = "Sistema de Doblaje Automático de Vídeo con IA y Sincronización Labial"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10,<3.13"
+authors = [
+    {name = "Your Name", email = "your.email@example.com"}
+]
+keywords = [
+    "video-dubbing",
+    "voice-cloning",
+    "lip-sync",
+    "speech-to-text",
+    "text-to-speech",
+    "diarization",
+    "translation",
+    "ai",
+    "mlx",
+    "apple-silicon"
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Multimedia :: Video",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "pydub>=0.25.1",
+    "moviepy>=1.0.3",
+    "numpy>=1.24.0,<2.0.0",
+    "torch>=2.2.0,<2.5.0",
+    "torchaudio>=2.2.0,<2.5.0",
+    "pyyaml>=6.0",
+    "rich>=13.0.0",
+    "typer>=0.9.0",
+    "python-dotenv>=1.0.0",
+    "psutil>=5.9.0",
+    "tqdm>=4.65.0",
+    "deep-translator>=1.11.0",
+]
+
+[project.optional-dependencies]
+mlx = [
+    "mlx>=0.5.0",
+    "mlx-whisper>=0.1.0",
+    "mlx-lm>=0.1.0",
+]
+diarization = [
+    "pyannote.audio>=3.1.0",
+]
+tts = [
+    "TTS>=0.22.0",
+]
+separation = [
+    "demucs>=4.0.0",
+]
+translation = [
+    "transformers>=4.35.0,<5.0.0",
+    "sentencepiece>=0.1.99",
+]
+quality = [
+    "noisereduce>=3.0.0",
+    "librosa>=0.10.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "mypy>=1.0.0",
+    "ruff>=0.1.0",
+]
+all = [
+    "multispeaker-ai-dubbing[mlx,diarization,tts,separation,translation,quality,dev]",
+]
+
+[project.scripts]
+dubbing = "dubbing.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/multispeaker-ai-dubbing"
+Documentation = "https://github.com/yourusername/multispeaker-ai-dubbing#readme"
+Repository = "https://github.com/yourusername/multispeaker-ai-dubbing"
+Issues = "https://github.com/yourusername/multispeaker-ai-dubbing/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.black]
+line-length = 100
+target-version = ['py310', 'py311']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+    \.git
+    | \.venv
+    | build
+    | dist
+    | weights
+    | cache
+)/
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 100
+skip_gitignore = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --cov=dubbing --cov-report=term-missing"

@@ -1,0 +1,75 @@
+# Configuration for video dubbing pipeline
+# Copy this file to config.yaml and edit as needed
+
+# HuggingFace token for PyAnnote models
+# Get token at: https://huggingface.co/settings/tokens
+# Accept terms at: https://huggingface.co/pyannote/speaker-diarization-3.1
+hf_token: null  # Set via HF_TOKEN environment variable
+
+# Device settings
+# Options: auto, cpu, mps (Apple Silicon), cuda (NVIDIA)
+device: auto
+
+# Transcription settings (MLX Whisper)
+transcription:
+  # Model options: tiny, base, small, medium, large, large-v3-turbo
+  model: large-v3-turbo
+  # Source language (null for auto-detection)
+  language: null
+  # Enable word-level timestamps
+  word_timestamps: true
+
+# Speaker diarization settings (PyAnnote)
+diarization:
+  model: pyannote/speaker-diarization-3.1
+  # Minimum number of speakers (null for auto-detection)
+  min_speakers: null
+  # Maximum number of speakers (null for auto-detection)
+  max_speakers: null
+  # Minimum segment duration in seconds
+  min_segment_duration: 0.5
+  # Gap to merge segments from same speaker
+  merge_gap: 0.3
+
+# Translation settings
+translation:
+  # Provider options: nllb (local), deepl, openai, google
+  provider: nllb
+  # Model for local translation
+  model: facebook/nllb-200-distilled-600M
+  # API key for cloud providers (or set via environment variable)
+  api_key: null
+
+# Text-to-Speech settings (Coqui XTTS-v2)
+tts:
+  model: tts_models/multilingual/multi-dataset/xtts_v2
+  # Duration of speaker sample for voice cloning (seconds)
+  sample_duration: 10.0
+  # Adjust synthesized audio speed to match original timing
+  adjust_speed: true
+  # Tolerance for speed adjustment (0.3 = 30% difference)
+  speed_tolerance: 0.3
+
+# Lip synchronization settings (Wav2Lip)
+lipsync:
+  # Model options: wav2lip, wav2lip_gan (better quality)
+  model: wav2lip_gan
+  # Enable lip sync (disable to just replace audio)
+  enabled: true
+  # Quality preset: low, medium, high
+  quality: high
+
+# Path settings
+paths:
+  output_dir: output
+  temp_dir: temp
+  cache_dir: cache
+  weights_dir: weights
+  samples_dir: samples
+
+# Processing options
+preprocess_audio: true
+save_intermediate: false
+
+# Logging
+log_level: INFO

@@ -1,0 +1,42 @@
+# Requirements for Multispeaker AI Dubbing
+# Tested with Python 3.11 on macOS (Apple Silicon M4 Pro)
+# 
+# Installation:
+#   pip install -r requirements.txt
+#
+# For full features:
+#   pip install -e ".[all]"
+
+# Core
+pydub>=0.25.1
+numpy>=1.24.0,<2.0.0
+pyyaml>=6.0
+rich>=13.0.0
+typer>=0.9.0
+tqdm>=4.65.0
+python-dotenv>=1.0.0
+
+# PyTorch (compatible versions for XTTS)
+torch>=2.2.0,<2.5.0
+torchaudio>=2.2.0,<2.5.0
+
+# Transcription (MLX optimized for Apple Silicon)
+mlx>=0.5.0
+mlx-whisper>=0.1.0
+
+# Translation
+deep-translator>=1.11.0
+transformers>=4.35.0,<5.0.0
+
+# Voice Cloning (Coqui XTTS-v2)
+TTS>=0.22.0
+
+# Audio Separation (Demucs)
+demucs>=4.0.0
+
+# Optional: Speaker Diarization (requires HF_TOKEN)
+# pyannote.audio>=3.1.0
+
+# Optional: Audio Enhancement
+# noisereduce>=3.0.0
+# librosa>=0.10.0

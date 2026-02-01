@@ -1,0 +1,100 @@
+# Language configuration for dubbing pipeline
+
+# Languages supported by XTTS-v2 TTS
+tts_supported:
+  - code: en
+    name: English
+  - code: es
+    name: Spanish
+  - code: fr
+    name: French
+  - code: de
+    name: German
+  - code: it
+    name: Italian
+  - code: pt
+    name: Portuguese
+  - code: pl
+    name: Polish
+  - code: tr
+    name: Turkish
+  - code: ru
+    name: Russian
+  - code: nl
+    name: Dutch
+  - code: cs
+    name: Czech
+  - code: ar
+    name: Arabic
+  - code: zh
+    name: Chinese
+  - code: ja
+    name: Japanese
+  - code: hu
+    name: Hungarian
+  - code: ko
+    name: Korean
+  - code: hi
+    name: Hindi
+
+# ISO 639-1 to NLLB language code mapping
+nllb_codes:
+  en: eng_Latn
+  es: spa_Latn
+  fr: fra_Latn
+  de: deu_Latn
+  it: ita_Latn
+  pt: por_Latn
+  ru: rus_Cyrl
+  zh: zho_Hans
+  ja: jpn_Jpan
+  ko: kor_Hang
+  ar: arb_Arab
+  hi: hin_Deva
+  tr: tur_Latn
+  pl: pol_Latn
+  nl: nld_Latn
+  sv: swe_Latn
+  da: dan_Latn
+  "no": nob_Latn
+  fi: fin_Latn
+  cs: ces_Latn
+  hu: hun_Latn
+  ro: ron_Latn
+  bg: bul_Cyrl
+  uk: ukr_Cyrl
+  el: ell_Grek
+  he: heb_Hebr
+  th: tha_Thai
+  vi: vie_Latn
+  id: ind_Latn
+  ms: zsm_Latn
+  tl: tgl_Latn
+
+# DeepL language codes
+deepl_codes:
+  en: EN
+  es: ES
+  fr: FR
+  de: DE
+  it: IT
+  pt: PT-PT
+  pt-br: PT-BR
+  ru: RU
+  zh: ZH
+  ja: JA
+  ko: KO
+  nl: NL
+  pl: PL
+  tr: TR
+  uk: UK
+  cs: CS
+  da: DA
+  el: EL
+  fi: FI
+  hu: HU
+  id: ID
+  nb: NB
+  ro: RO
+  sk: SK
+  sv: SV
